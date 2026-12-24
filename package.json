@@ -17,8 +17,8 @@
     "demo": "node src/demo.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "@types/node": "24.19.4",
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "24.19.5",
     "typescript": "7.0.2",
     "npm11": "npm:npm@11.21.3",
     "npm12": "npm:npm@12.2.3",
