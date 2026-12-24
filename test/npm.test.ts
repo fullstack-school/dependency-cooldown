@@ -42,9 +42,9 @@ for (const npm of ['npm11', 'npm12'] as const) {
       await p.deps({ 'fresh-lib': '^1.0.0', 'parent-lib': '^1.0.0' }).run(npm, ['install', ...q]);
       assert.match(p.read('package-lock.json'), /fresh-lib-1\.1\.0\.tgz/);
 
-      p.write('.npmrc', npmrc(reg.url, 'min-release-age=7\n')); // now add it
+      p.write('.npmrc', npmrc(reg.url, 'min-release-age=7\n')); // add it
       assert.equal((await p.run(npm, ['ci', ...q])).code, 0);
-      assert.equal(p.installed('fresh-lib'), '1.1.0'); // 1 hour old, installed
+      assert.equal(p.installed('fresh-lib'), '1.1.0'); // 1 h old
       assert.equal(p.installed('child-lib'), '1.0.1');
     });
     // #endregion npm-ci
