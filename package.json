@@ -1,0 +1,29 @@
+{
+  "name": "dependency-cooldown",
+  "private": true,
+  "type": "module",
+  "description": "A dependency cooldown in npm, pnpm, Yarn and Bun, tested against a local registry with chosen publish times, plus a CI check on lockfile ages",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24.7"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check",
+    "format": "biome check --write",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "check-lockfile": "node src/check-lockfile-age.ts",
+    "demo": "node src/demo.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "24.19.4",
+    "typescript": "7.0.2",
+    "npm11": "npm:npm@11.21.3",
+    "npm12": "npm:npm@12.2.3",
+    "pnpm": "12.30.0",
+    "@yarnpkg/cli-dist": "4.19.0",
+    "bun": "1.5.0"
+  }
+}

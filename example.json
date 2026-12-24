@@ -1,0 +1,10 @@
+{
+  "name": "dependency-cooldown",
+  "title": "Set a minimum release age in npm, then test what it lets through",
+  "article": "https://fullstack.school/npm-minimum-release-age/",
+  "measured": {
+    "on": "",
+    "items": []
+  },
+  "tryInXano": false
+}

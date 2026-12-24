@@ -1,0 +1,27 @@
+# Fails a pull request that adds a lockfile entry published less than 7 days ago.
+# min-release-age only filters what npm resolves; npm ci installs whatever the lockfile says.
+name: lockfile-age
+on:
+  pull_request:
+    paths: [package-lock.json]
+permissions:
+  contents: read
+jobs:
+  # #region workflow
+  lockfile-age:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: The lockfile before this change
+        env:
+          BASE: ${{ github.base_ref }}
+        run: git show "origin/$BASE:package-lock.json" > "$RUNNER_TEMP/base-lock.json" || true
+      - name: No entry younger than 7 days
+        run: node src/check-lockfile-age.ts --days 7 --base "$RUNNER_TEMP/base-lock.json" package-lock.json
+  # #endregion workflow
