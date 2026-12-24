@@ -2,7 +2,7 @@
 // Usage: node src/check-lockfile-age.ts [--days 7] [--registry URL] [--base old-lockfile]
 //        [--exclude '@acme/*'] <lockfile>
 // Reads package-lock.json, pnpm-lock.yaml, yarn.lock (Yarn 2+) and bun.lock.
-import { readFileSync } from 'node:fs';
+import { appendFileSync, readFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -169,7 +169,28 @@ async function main() {
   console.log(
     `${file}: ${checked} checked, ${young.length} younger than ${days} days, ${skipped.length} skipped`,
   );
+  if (process.env.GITHUB_ACTIONS) report(file, days, young, checked);
   if (young.length) process.exitCode = 1;
+}
+
+// On GitHub, annotations and the job summary show on the run page, even signed out.
+function report(file: string, days: number, young: Young[], checked: number) {
+  for (const y of young.slice(0, 10))
+    console.log(
+      `::error file=${file},title=Younger than ${days} days::${y.name}@${y.version} published ${y.hours} h ago`,
+    );
+  const rows = young.map((y) => `| \`${y.name}@${y.version}\` | ${y.published} | ${y.hours} h |`);
+  const summary = young.length
+    ? [
+        `### ${young.length} of ${checked} checked lockfile entries are younger than ${days} days`,
+        '',
+        '| Entry | Published | Age |',
+        '|---|---|---|',
+        ...rows,
+      ]
+    : [`### ${checked} lockfile entries checked, none younger than ${days} days`];
+  if (process.env.GITHUB_STEP_SUMMARY)
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${summary.join('\n')}\n`);
 }
 
 if (import.meta.main) await main();

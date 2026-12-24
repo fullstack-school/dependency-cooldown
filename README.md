@@ -39,11 +39,11 @@ Copy `src/check-lockfile-age.ts` (no dependencies) and run it on pull requests. 
 lockfile-age:
   runs-on: ubuntu-24.04
   steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         fetch-depth: 0
         persist-credentials: false
-    - uses: actions/setup-node@v4
+    - uses: actions/setup-node@v7
       with:
         node-version-file: .nvmrc
     - name: The lockfile before this change
