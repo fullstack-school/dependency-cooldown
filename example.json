@@ -3,8 +3,22 @@
   "title": "Set a minimum release age in npm, then test what it lets through",
   "article": "https://fullstack.school/npm-minimum-release-age/",
   "measured": {
-    "on": "",
-    "items": []
+    "on": "24 Dec 2026 · npm 11.21.3 and 12.2.3, pnpm 12.30.0, Yarn 4.19.0, Bun 1.5.0 against a local registry, 7-day window · AMD EPYC 7B13 (8 vCPU), Debian 13, Node 24.23.0; the PR check on an ubuntu-24.04 GitHub runner",
+    "items": [
+      {
+        "value": "1 hour",
+        "label": "age of the locked version that npm ci, yarn install --immutable and bun install --frozen-lockfile installed under the 7-day window"
+      },
+      {
+        "value": "3 of 4",
+        "label": "package managers that install a lockfile entry younger than their own cooldown; pnpm 12 refuses it"
+      },
+      {
+        "value": "13 of 357",
+        "label": "entries in the example repo's own lockfile under 7 days old on 24 Dec 2026"
+      }
+    ]
   },
-  "tryInXano": false
+  "tryInXano": false,
+  "proves": "A local registry with set publish times shows what npm, pnpm, Yarn and Bun install under a 7-day minimum release age, plus a CI lockfile age check."
 }
