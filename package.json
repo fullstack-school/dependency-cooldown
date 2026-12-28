@@ -17,13 +17,13 @@
     "demo": "node src/demo.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.12",
     "@types/node": "24.19.4",
-    "typescript": "7.0.2",
+    "@yarnpkg/cli-dist": "4.19.0",
+    "bun": "1.5.0",
     "npm11": "npm:npm@11.21.3",
     "npm12": "npm:npm@12.2.3",
     "pnpm": "12.30.0",
-    "@yarnpkg/cli-dist": "4.19.0",
-    "bun": "1.5.0"
+    "typescript": "7.0.2"
   }
 }
